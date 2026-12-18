@@ -2,6 +2,8 @@ import { type Locator, type Page, expect } from '@playwright/test';
 import { NavBar } from './nav-var';
 import { acceptDialog } from '../../utils/dialog';
 import type { PlaceOrder } from '../../api/models';
+import { step } from '../../utils/step';
+import { Logger } from '../../utils/logger';
 
 
 export class ConfirmationComponent {
@@ -13,7 +15,7 @@ export class ConfirmationComponent {
 
     //variables 
     private readonly page: Page;
-    private readonly navBar: NavBar;
+     readonly navBar: NavBar;
 
     //constructor 
     constructor(page: Page) {
@@ -26,12 +28,16 @@ export class ConfirmationComponent {
     }
 
     //actions
+    @step('Click OK on Order Confirmation')
     async clickOkButton() {
+        Logger.info('Closing the order confirmation');
         await this.okButton.click();
     }
 
     //assertions
+    @step((order: PlaceOrder, amount: number) => `Verify Order Confirmation for "${order.name}" with Amount "${amount}"`)
     async verifyConfirmationDetails(order: PlaceOrder, amount: number) {
+        Logger.info(`Verifying the order confirmation for "${order.name}" with amount "${amount}" USD`);
         await expect(this.confirmationModal).toBeVisible();
         await expect(this.confirmationMessage).toBeVisible();
         await expect(this.details).toContainText(`Amount: ${amount} USD`);

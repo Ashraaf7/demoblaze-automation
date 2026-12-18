@@ -19,7 +19,7 @@ function readValue(name: string) {
 
 
 export const env = {
-    isCI: Boolean(readValue('CI')),
+    isCI: Boolean(process.env.CI),
     baseUrl: readValue('BASE_URL'),
     apiURL: readValue('API_URL')
 }

@@ -9,3 +9,6 @@ node_modules/
 /logs
 .env.qa
 .env.prod
+/allure-results/
+/allure-report/
+/allure-history/

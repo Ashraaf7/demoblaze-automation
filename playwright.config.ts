@@ -8,7 +8,8 @@ export default defineConfig({
   retries: env.isCI ? 2 : 0,
   workers: env.isCI ? 4 : 3,
   timeout: 60 * 1000,
-
+  globalSetup: require.resolve('./src/config/clear-allure-results'),
+  reporter: [['list'], ['./src/reporter/allure-reporter.ts', { resultsDir: 'allure-results', suiteTitle: true }]],
   use: {
     baseURL: env.baseUrl,
     screenshot: 'on',

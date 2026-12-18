@@ -3,6 +3,8 @@ import { NavBar } from './nav-var';
 import { acceptDialog } from '../../utils/dialog';
 import type { PlaceOrder } from '../../api/models';
 import { ConfirmationComponent } from './confirmation-component';
+import { step } from '../../utils/step';
+import { Logger } from '../../utils/logger';
 
 export class PlaceOrderComponent {
     //locators 
@@ -17,7 +19,7 @@ export class PlaceOrderComponent {
 
     //variables 
     private readonly page: Page;
-    private readonly navBar: NavBar;
+     readonly navBar: NavBar;
 
     //constructor 
     constructor(page: Page) {
@@ -33,20 +35,26 @@ export class PlaceOrderComponent {
         this.purchaseButton = this.placeOrderModal.getByRole('button', { name: 'Purchase' });
     }
     //actions
+    @step((placeOrderModel: PlaceOrder) => `Complete Order for "${placeOrderModel.name}"`)
     async completeOrder(placeOrderModel: PlaceOrder) {
+        Logger.info(`Completing the order for "${placeOrderModel.name}" in ${placeOrderModel.city}, ${placeOrderModel.country}`);
+        Logger.debug('Filling in the place order form');
         await this.nameInput.fill(placeOrderModel.name);
         await this.countryInput.fill(placeOrderModel.country);
         await this.cityInput.fill(placeOrderModel.city);
         await this.creditCardInput.fill(placeOrderModel.creditCard);
         await this.monthInput.fill(placeOrderModel.month);
         await this.yearInput.fill(placeOrderModel.year);
+        Logger.debug('Submitting the place order form');
         await this.purchaseButton.click();
         return new ConfirmationComponent(this.page);
     }
 
 
     //assertions
+    @step('Verify Order Fails Without Required Details')
     async verifyOrderFailure() {
+        Logger.info('Verifying that the order fails without the required details');
         const dialog = await acceptDialog(this.page, () => this.purchaseButton.click());
         expect(dialog).toBe('Please fill out Name and Creditcard.');
     }
