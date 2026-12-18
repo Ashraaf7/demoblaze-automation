@@ -9,7 +9,7 @@
     "test:api": "playwright test --grep @api",
     "test:integration": "playwright test --grep @integration",
     "test:smoke": "playwright test --grep @smoke",
-    "report": "allure generate ./allure-results --output ./allure-report --clean",
+    "report": "npx allure generate ./allure-results --output ./allure-report --clean",
     "report:open": "allure open ./allure-report"
   },
   "keywords": [],
