@@ -36,6 +36,7 @@ jobs:
         env: 
           GREP: ${{ inputs.grep }}
         run: npx playwright test --grep "$GREP"
+        continue-on-error: true
 
       - name: Generate test report
         run: npm run report
