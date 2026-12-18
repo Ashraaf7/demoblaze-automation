@@ -6,7 +6,7 @@ export default {
   historyPath: "./allure-history/summary.json",
   appendHistory: true,
   output: "./allure-report",
-  open: true, // Let your finalize script rename & open the single file
+  open: false, // Let your finalize script rename & open the single file
   plugins: {
     awesome: {
       options: {
