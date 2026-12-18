@@ -1,3 +1,4 @@
+import { APIResponse } from "@playwright/test";
 
 export interface UserCredentials {
     username: string;
@@ -11,4 +12,24 @@ export interface PlaceOrder {
     creditCard: string;
     month: string;
     year: string;
+}
+
+export interface APIResult<T> {
+    response: APIResponse,
+    body: T
+}
+
+export interface APIError {
+    errorMessage: string;
+}
+
+
+export async function toResult<T>(response: APIResponse): Promise<APIResult<T>> {
+    const isJson = response.headers()['content-type']?.includes('application/json');
+    const body = isJson ? await response.json() : await response.text();
+    return {
+        response,
+        body
+    };
+
 }
