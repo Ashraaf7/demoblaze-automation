@@ -1,6 +1,8 @@
 import { type Page, expect, type Locator } from '@playwright/test';
 import { NavBar } from './components/nav-var';
 import { ProductPage } from './product-page';
+import { step } from '../utils/step';
+import { Logger } from '../utils/logger';
 
 
 export class HomePage {
@@ -12,7 +14,7 @@ export class HomePage {
 
     //variables 
     private readonly page: Page;
-    private readonly nav: NavBar;
+    readonly nav: NavBar;
     //constructor 
     constructor(page: Page) {
         this.page = page;
@@ -22,21 +24,29 @@ export class HomePage {
         this.productPrice = page.getByRole('heading', { level: 5 });
     }
     //dynamic locators for product cards
+    @step((title: string) => `Resolve Product Card "${title}"`)
     private productCardByTitle(title: string): Locator {
+        Logger.debug(`Resolving the product card locator for "${title}"`);
         return this.productCard.filter({ has: this.page.getByRole('link', { name: title }) })
     }
     //actions
+    @step('Navigate to Home Page')
     async navigateToHomePage() {
+        Logger.info('Navigating to the home page');
         await this.page.goto('/index.html');
     }
 
+    @step((title: string) => `Open Product "${title}"`)
     async clickOnProductByTitle(title: string) {
-        await this.productCardByTitle(title).click();
+        Logger.info(`Opening product "${title}" from the home page`);
+        await this.productCardByTitle(title).getByRole('link', { name: title }).click();
         return new ProductPage(this.page);
     }
 
     //assertions
+    @step((title: string, price: string) => `Verify Home Page Product "${title}" Shows Price "${price}"`)
     async verifyProductDetails(title: string, price: string) {
+        Logger.info(`Verifying the home page details of product "${title}" with price "${price}"`);
         const product = this.productCardByTitle(title);
         await expect(product.locator(this.productTitle)).toHaveText(title);
         await expect(product.locator(this.productPrice)).toHaveText(`$${price}`);

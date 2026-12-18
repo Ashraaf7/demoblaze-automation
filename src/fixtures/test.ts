@@ -26,7 +26,7 @@ interface Fixture {
 export const test = base.extend<Fixture>({
     apiContext: async ({ playwright }, use) => {
         const context = await playwright.request.newContext({
-            baseURL: env.baseUrl
+            baseURL: env.apiURL
         });
         await use(context); //test case exec 
         await context.dispose(); //cleanup after test case execution
@@ -49,4 +49,4 @@ export const test = base.extend<Fixture>({
         await use(user);
     }
 });
-export { expect };
+export { expect, ResponseVerifiers };
